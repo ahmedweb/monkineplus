@@ -1,5 +1,5 @@
 // ⚠️ COLLEZ ICI L'URL DE VOTRE APPLICATION WEB GOOGLE APPS SCRIPT
-const API_URL = "https://script.google.com/macros/s/VOTRE_ID_DE_DEPLOIEMENT/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbxjmLbu_iVPdnoz9GNpjiVAvh7XQ_nqyHrKaRqJaCWF8_mzxirY3CP1_hNo4f0_1CfsmQ/exec";
 
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
