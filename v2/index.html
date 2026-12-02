@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#211653">
-  <meta name="description" content="Mon Kiné+ : suivi kinésithérapique à domicile.">
-  <title>Mon Kiné+ — Suivi kiné</title>
+  <meta name="theme-color" content="#311b78">
+  <meta name="description" content="Mon Kiné+ / KinéLien : suivi kinésithérapique personnalisé, consignes, vidéos et rendez-vous.">
+  <title>Mon Kiné+ — Suivi kiné &amp; fiches personnalisées</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ÉCRAN DE CONNEXION -->
+  <!-- ÉCRAN DE CONNEXION SÉCURISÉ -->
   <div id="loginScreen" class="login-wrapper">
     <div class="login-card">
-      <div class="brand center">
+      <div class="brand">
         <div class="brand-mark">✦</div>
         <div>
           <div class="brand-name">Mon Kiné<span>+</span></div>
@@ -21,9 +21,9 @@
         </div>
       </div>
 
-      <div class="role-switch" style="margin: 20px 0;">
-        <button type="button" class="active" data-login-role="patient">Je suis Patient</button>
-        <button type="button" data-login-role="kine">Je suis Kiné</button>
+      <div class="role-switch" style="margin: 22px 0 18px;">
+        <button type="button" class="active" data-login-role="patient">🏃 Espace Patient</button>
+        <button type="button" data-login-role="kine">🩺 Espace Kiné</button>
       </div>
 
       <form id="loginForm">
@@ -37,14 +37,14 @@
 
         <p id="loginError" class="error-msg hidden"></p>
 
-        <button type="submit" class="primary" id="loginSubmitBtn" style="margin-top: 18px;">
-          Accéder à mon espace
+        <button type="submit" class="primary" id="loginSubmitBtn" style="margin-top: 20px;">
+          ✦ Accéder à mon espace
         </button>
       </form>
     </div>
   </div>
 
-  <!-- APPLICATION PRINCIPALE (MASQUÉE TANT QUE NON CONNECTÉ) -->
+  <!-- APPLICATION PRINCIPALE -->
   <div class="app-shell hidden" id="appShell">
     <header class="topbar">
       <div class="brand">
@@ -55,32 +55,36 @@
         </div>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" id="syncBtn" title="Actualiser les données">↻</button>
+        <button class="icon-btn" id="syncBtn" title="Synchroniser avec Google Sheets">↻</button>
         <button class="icon-btn" id="logoutBtn" title="Se déconnecter">⎋</button>
       </div>
     </header>
 
-    <!-- VUE PATIENT -->
+    <!-- ====================================================================
+         VUE PATIENT : FICHE PERSONNELLE, CONSIGNES, VIDÉOS & RDV
+         ==================================================================== -->
     <main id="patientView" class="hidden">
       <section class="welcome">
         <div>
           <p class="eyebrow" id="todayDateLabel">AUJOURD'HUI</p>
           <h1>Bonjour, <span id="patientFirstName">Patient</span> 👋</h1>
-          <p>Prêt(e) à suivre votre programme personnalisé ?</p>
+          <p>Voici votre programme du jour et vos consignes personnalisées.</p>
         </div>
         <div class="welcome-art">🏃</div>
       </section>
 
+      <!-- Bloc Rendez-vous mis en valeur -->
       <section class="appointment card">
-        <div class="appointment-icon">▦</div>
+        <div class="appointment-icon">📅</div>
         <div>
           <small>PROCHAIN RENDEZ-VOUS</small>
           <strong id="nextAppointment">Aucun rendez-vous planifié</strong>
           <span id="nextAppointmentMotif">Votre séance avec votre kiné</span>
         </div>
-        <button class="arrow" id="editAppointment" title="Demander un créneau">›</button>
+        <button class="arrow" id="editAppointment" title="Demander ou modifier un rendez-vous">›</button>
       </section>
 
+      <!-- En-tête des exercices + compteur dynamique -->
       <section class="section-head">
         <div>
           <h2>Mes exercices du jour</h2>
@@ -89,29 +93,32 @@
         <span class="pill" id="donePill">0 / 0</span>
       </section>
 
+      <!-- Carte vedette : Vidéo + Consignes détaillées + Posologie -->
       <div class="exercise-feature card" id="featuredCard">
         <div class="video-placeholder" id="videoPlaceholder">
           <div class="play">▶</div>
-          <small>VIDÉO EXERCICE</small>
+          <small>VIDÉO &amp; CONSIGNES</small>
         </div>
         <div class="feature-content">
           <span class="tag" id="featuredTag">EXERCICE 01</span>
-          <h3 id="featuredName">Chargement...</h3>
-          <p class="consigne-box" id="featuredConsigne"></p>
+          <h3 id="featuredName">Chargement de votre fiche...</h3>
+          <p class="consigne-box" id="featuredConsigne">Les consignes de votre kinésithérapeute s'afficheront ici.</p>
           <div class="details">
             <span id="featuredSeries">◷ —</span>
             <span id="featuredRepos">⌛ —</span>
           </div>
-          <button class="primary" id="videoBtn">▶ &nbsp; Voir la vidéo &amp; les consignes</button>
+          <button class="primary" id="videoBtn">▶ &nbsp; Ouvrir la vidéo &amp; valider l'exercice</button>
         </div>
       </div>
 
+      <!-- Liste complète des exercices de la fiche patient -->
       <div id="exerciseList" class="exercise-list"></div>
 
+      <!-- Statistiques & Indicateurs colorés -->
       <section class="section-head">
         <div>
           <h2>Mon suivi</h2>
-          <p>Progression du jour</p>
+          <p>Progression &amp; dossier personnel</p>
         </div>
         <button class="subtle" id="progressDetails">Détails ›</button>
       </section>
@@ -119,80 +126,118 @@
       <div class="stats card">
         <div class="stat">
           <div class="ring ring-green"><span id="weeklyPercent">0%</span></div>
-          <strong>Exercices</strong><small>réalisés</small>
+          <strong>Exercices</strong>
+          <small>réalisés</small>
         </div>
         <div class="stat">
           <div class="ring ring-purple"><span id="rdvCount">0</span></div>
-          <strong>Séances</strong><small>planifiées</small>
+          <strong>Séances</strong>
+          <small>planifiées</small>
         </div>
         <div class="stat">
-          <div class="ring ring-orange"><span>Actif</span></div>
-          <strong>Dossier</strong><small id="patientIdBadge">PAT-001</small>
+          <div class="ring ring-orange"><span id="patientIdBadge">PAT-001</span></div>
+          <strong>Fiche</strong>
+          <small>active</small>
         </div>
       </div>
 
+      <!-- Cartes rapides Conseils & Rappels -->
       <div class="two-cards">
         <button class="info-card" id="adviceBtn">
-          <span class="info-icon">ⓘ</span>
-          <div><strong>Conseils &amp; infos</strong><small>Consignes de sécurité</small></div>›
+          <span class="info-icon">💡</span>
+          <div>
+            <strong>Conseils &amp; sécurité</strong>
+            <small>Bien exécuter vos mouvements</small>
+          </div>
         </button>
         <button class="info-card" id="reminderBtn">
-          <span class="info-icon orange">♧</span>
-          <div><strong>Mes rappels</strong><small>Programmer un rappel</small></div>›
+          <span class="info-icon orange">⏰</span>
+          <div>
+            <strong>Mes rappels</strong>
+            <small>Programmer votre routine</small>
+          </div>
         </button>
       </div>
     </main>
 
-    <!-- VUE KINÉ -->
+    <!-- ====================================================================
+         VUE KINÉ : GESTION DES PATIENTS, CONSIGNES/VIDÉOS & RENDEZ-VOUS
+         ==================================================================== -->
     <main id="kineView" class="hidden">
       <section class="welcome">
         <div>
           <p class="eyebrow">ESPACE PROFESSIONNEL</p>
           <h1>Bonjour, Kiné 👋</h1>
-          <p>Gestion centralisée de vos patients et rendez-vous.</p>
+          <p>Suivi des fiches patients, consignes et rendez-vous.</p>
         </div>
         <div class="welcome-art">🩺</div>
       </section>
 
+      <!-- Indicateurs clés praticien -->
       <div class="stats pro-stats card">
-        <div class="stat"><strong class="big-stat" id="patientCount">0</strong><small>Patients actifs</small></div>
-        <div class="stat"><strong class="big-stat" id="kineRdvCount">0</strong><small>Rendez-vous</small></div>
-        <div class="stat"><strong class="big-stat" id="avgProgress">0%</strong><small>Suivi moyen</small></div>
+        <div class="stat">
+          <strong class="big-stat" id="patientCount">0</strong>
+          <small>Patients</small>
+        </div>
+        <div class="stat">
+          <strong class="big-stat" id="kineRdvCount">0</strong>
+          <small>Rendez-vous</small>
+        </div>
+        <div class="stat">
+          <strong class="big-stat" id="avgProgress">0%</strong>
+          <small>Progression moy.</small>
+        </div>
       </div>
 
+      <!-- Liste des patients -->
       <section class="section-head">
-        <div><h2>Mes patients</h2><p>Fiches individuelles Google Sheets</p></div>
+        <div>
+          <h2>Mes patients</h2>
+          <p>Accès à chaque fiche &amp; code PIN</p>
+        </div>
         <button class="primary small" id="addPatientBtn">+ Patient</button>
       </section>
       <div id="patientsList" class="patients-list"></div>
 
+      <!-- Prescription d'exercices (Message + Vidéo URL) -->
       <section class="section-head">
-        <div><h2>Ajouter un exercice</h2><p>Sur la fiche d'un patient</p></div>
+        <div>
+          <h2>Consignes &amp; vidéos</h2>
+          <p>Ajouter un exercice à la fiche d'un patient</p>
+        </div>
         <button class="primary small" id="addExerciseBtn">+ Exercice</button>
       </section>
 
+      <!-- Planning centralisé des rendez-vous -->
       <section class="section-head">
-        <div><h2>Prochains rendez-vous</h2><p>Onglet centralisé</p></div>
+        <div>
+          <h2>Rendez-vous</h2>
+          <p>Planning centralisé de tous les patients</p>
+        </div>
       </section>
       <div id="kineRdvList" class="programs-list"></div>
     </main>
   </div>
 
+  <!-- NAVIGATION BASSE PATIENT -->
   <nav class="bottom-nav hidden" id="patientNav">
     <button class="active" data-tab="home"><span>⌂</span>Accueil</button>
-    <button data-tab="exercises"><span>♧</span>Exercices</button>
-    <button data-tab="progress"><span>▥</span>Progrès</button>
-    <button data-tab="profile"><span>♙</span>Profil</button>
+    <button data-tab="exercises"><span>🏋️</span>Exercices</button>
+    <button data-tab="progress"><span>📊</span>Progrès</button>
+    <button data-tab="profile"><span>👤</span>Profil</button>
   </nav>
 
+  <!-- FENÊTRE MODALE (VIDÉO, CONSIGNES, FORMULAIRES) -->
   <div class="modal-backdrop hidden" id="modalBackdrop">
     <div class="modal">
-      <button class="modal-close" id="modalClose">×</button>
+      <button class="modal-close" id="modalClose" title="Fermer">×</button>
       <div id="modalContent"></div>
     </div>
   </div>
 
+  <!-- NOTIFICATION TOAST -->
   <div class="toast" id="toast"></div>
+
   <script src="script.js"></script>
 </body>
 </html>
