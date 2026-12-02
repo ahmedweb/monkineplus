@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211653"><meta name="description" content="Mon Kiné+ : suivi kinésithérapique à domicile.">
+<title>Mon Kiné+ — Suivi kiné</title><link rel="stylesheet" href="style.css">
+</head><body>
+<div class="app-shell">
+<header class="topbar"><div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">Mon Kiné<span>+</span></div><small>Bouger · Progresser · Se sentir mieux</small></div></div>
+<div class="top-actions"><button class="icon-btn" id="notifBtn" title="Notifications">♧</button><button class="icon-btn" id="settingsBtn" title="Paramètres">⚙</button></div></header>
+<div class="role-switch"><button class="active" data-role="patient">Espace patient</button><button data-role="kine">Espace kiné</button></div>
+<main id="patientView">
+<section class="welcome"><div><p class="eyebrow">LUNDI · 1 DÉCEMBRE</p><h1>Bonjour 👋</h1><p>Prêt(e) à prendre soin de vous aujourd'hui ?</p></div><div class="welcome-art">🏃</div></section>
+<section class="appointment card"><div class="appointment-icon">▦</div><div><small>PROCHAIN RENDEZ-VOUS</small><strong id="nextAppointment">Mercredi 3 décembre · 08:00</strong><span>Votre séance avec votre kiné</span></div><button class="arrow" id="editAppointment">›</button></section>
+<section class="section-head"><div><h2>Mes exercices du jour</h2><p>Votre programme personnalisé</p></div><span class="pill" id="donePill">0 / 4</span></section>
+<div class="exercise-feature card"><div class="video-placeholder" id="videoPlaceholder"><div class="play">▶</div><small>VIDÉO EXERCICE</small></div><div class="feature-content"><span class="tag">EXERCICE 01</span><h3 id="featuredName">Extension de jambe assis</h3><div class="details"><span>◷ 3 × 15 répétitions</span><span>⌛ Repos : 30 sec</span></div><button class="primary" id="videoBtn">▶ &nbsp; Voir la vidéo</button></div></div>
+<div id="exerciseList" class="exercise-list"></div>
+<section class="section-head"><div><h2>Mon suivi</h2><p>Cette semaine</p></div><button class="subtle" id="progressDetails">Détails ›</button></section>
+<div class="stats card"><div class="stat"><div class="ring ring-green"><span id="weeklyPercent">0%</span></div><strong>Exercices</strong><small>réalisés</small></div><div class="stat"><div class="ring ring-purple"><span id="sessionsCount">0/5</span></div><strong>Séances</strong><small>cette semaine</small></div><div class="stat"><div class="ring ring-orange"><span>+12%</span></div><strong>Progrès</strong><small>indicatif</small></div></div>
+<div class="two-cards"><button class="info-card" id="adviceBtn"><span class="info-icon">ⓘ</span><div><strong>Conseils & infos</strong><small>Comprendre vos exercices</small></div>›</button><button class="info-card" id="reminderBtn"><span class="info-icon orange">♧</span><div><strong>Mes rappels</strong><small>Programmer un rappel</small></div>›</button></div>
+</main>
+<main id="kineView" class="hidden">
+<section class="welcome"><div><p class="eyebrow">ESPACE PROFESSIONNEL</p><h1>Bonjour, Kiné 👋</h1><p>Votre activité et vos patients en un coup d'œil.</p></div><div class="welcome-art">🩺</div></section>
+<div class="stats pro-stats card"><div class="stat"><strong class="big-stat" id="patientCount">3</strong><small>Patients</small></div><div class="stat"><strong class="big-stat" id="programCount">4</strong><small>Programmes</small></div><div class="stat"><strong class="big-stat">78%</strong><small>Suivi moyen</small></div></div>
+<section class="section-head"><div><h2>Mes patients</h2><p>Suivi et programmes</p></div><button class="primary small" id="addPatientBtn">+ Patient</button></section>
+<div id="patientsList" class="patients-list"></div>
+<section class="section-head"><div><h2>Gestion des exercices</h2><p>Bibliothèque et programmes</p></div><button class="primary small" id="addExerciseBtn">+ Exercice</button></section>
+<div class="card library"><div class="library-icon">🎬</div><div><strong>Bibliothèque d'exercices</strong><p>Créer et personnaliser les fiches et vidéos.</p></div><button class="subtle" id="libraryBtn">Ouvrir ›</button></div>
+<section class="section-head"><div><h2>Programmes</h2><p>Exemples de programmes actifs</p></div><button class="subtle" id="newProgramBtn">+ Créer</button></section>
+<div id="programsList" class="programs-list"></div>
+</main>
+</div>
+<nav class="bottom-nav" id="patientNav"><button class="active" data-tab="home"><span>⌂</span>Accueil</button><button data-tab="exercises"><span>♧</span>Exercices</button><button data-tab="progress"><span>▥</span>Progrès</button><button data-tab="profile"><span>♙</span>Profil</button></nav>
+<div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
+<style>
+	
+	.nl-badge {
+    display: none !important;
+}
+</style>
+<script src="script.js"></script>
+</body></html>
